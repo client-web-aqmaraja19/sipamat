@@ -280,3 +280,68 @@ footer small {
     text-align: center;
   }
 }
+
+/* FORMULIR SIPAMAT */
+.form-section {
+  max-width: 760px;
+  padding-top: 55px;
+  padding-bottom: 70px;
+}
+
+#requestForm {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+#requestForm label {
+  display: block;
+  margin: 20px 0 8px;
+  font-weight: 600;
+  color: #172b4d;
+}
+
+#requestForm input,
+#requestForm textarea,
+#requestForm select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+}
+
+#requestForm input:focus,
+#requestForm textarea:focus,
+#requestForm select:focus {
+  border-color: #1769c2;
+  box-shadow: 0 0 0 3px rgba(23,105,194,0.1);
+}
+
+#requestForm textarea {
+  resize: vertical;
+}
+
+#requestForm small {
+  display: block;
+  margin-top: 7px;
+  color: #64748b;
+}
+
+#requestForm button {
+  width: 100%;
+  margin-top: 28px;
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  #requestForm {
+    padding: 20px;
+  }
+}
