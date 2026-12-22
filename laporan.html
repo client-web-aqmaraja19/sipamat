@@ -1,1 +1,96 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat Laporan | SIPAMAT</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-content">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">S</span>
+      SIPAMAT
+    </a>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="hasil.html">Hasil Laporan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container form-section">
+  <div class="section-heading">
+    <span>FORMULIR DIGITAL</span>
+    <h2>Buat Laporan Permintaan Material</h2>
+    <p>Lengkapi informasi berikut dengan benar.</p>
+  </div>
+
+  <form id="requestForm">
+
+    <label>Nama Pemohon</label>
+    <input type="text" name="requesterName" required>
+
+    <label>Bidang atau Unit Pemohon</label>
+    <input type="text" name="requesterUnit" required>
+
+    <label>Lokasi Pekerjaan</label>
+    <input type="text" name="workLocation" required>
+
+    <label>Jenis Material yang Dibutuhkan</label>
+    <textarea name="materialName" rows="3" required></textarea>
+
+    <label>Jumlah Kebutuhan</label>
+    <input type="number" name="quantity" min="0.01" step="any" required>
+
+    <label>Satuan</label>
+    <select name="unit" required>
+      <option value="">Pilih satuan</option>
+      <option>m³</option>
+      <option>Liter</option>
+      <option>Sak</option>
+      <option>Lembar</option>
+      <option>Kg</option>
+      <option>Ton</option>
+      <option>Batang</option>
+      <option>Buah</option>
+      <option>Meter</option>
+      <option>Roll</option>
+      <option>Unit</option>
+      <option>Lainnya</option>
+    </select>
+
+    <label>Tanggal Dibutuhkan</label>
+    <input type="date" name="needDate" required>
+
+    <label>Tujuan Penggunaan Material</label>
+    <textarea name="purpose" rows="3" required></textarea>
+
+    <label>Surat Permohonan Resmi</label>
+    <input
+      type="file"
+      name="document"
+      accept=".pdf,.jpg,.jpeg,.png"
+      required
+    >
+    <small>Format PDF, JPG, atau PNG.</small>
+
+    <button type="submit" class="btn btn-yellow">
+      Kirim Laporan
+    </button>
+
+  </form>
+</main>
+
+<footer>
+  <div class="container">
+    <strong>SIPAMAT</strong>
+    <p>Sistem Informasi Permintaan Material</p>
+  </div>
+</footer>
+
+</body>
+</html>
