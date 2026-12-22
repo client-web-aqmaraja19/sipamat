@@ -1,3 +1,4 @@
+
 const requestForm = document.getElementById("requestForm");
 
 requestForm.addEventListener("submit", async function (event) {
@@ -16,7 +17,7 @@ requestForm.addEventListener("submit", async function (event) {
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      throw new Error("Ukuran dokumen maksimal 5 MB.");
+      throw new Error("Dokumen maksimal 5 MB.");
     }
 
     const allowedTypes = [
@@ -32,13 +33,8 @@ requestForm.addEventListener("submit", async function (event) {
     const base64 = await new Promise((resolve, reject) => {
       const reader = new FileReader();
 
-      reader.onload = () => {
-        resolve(reader.result.split(",")[1]);
-      };
-
-      reader.onerror = () => reject(
-        new Error("Gagal membaca dokumen.")
-      );
+      reader.onload = () => resolve(reader.result.split(",")[1]);
+      reader.onerror = () => reject(new Error("Gagal membaca dokumen."));
 
       reader.readAsDataURL(file);
     });
@@ -69,9 +65,17 @@ requestForm.addEventListener("submit", async function (event) {
       })
     });
 
-    const result = await response.json();
+    const responseText = await response.text();
 
-    if (!result.success) {
+    let result;
+
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      throw new Error("Respons server tidak valid. Periksa backend.");
+    }
+
+    if (!response.ok || !result.success) {
       throw new Error(result.message || "Pengajuan gagal.");
     }
 
