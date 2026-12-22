@@ -345,3 +345,40 @@ footer small {
     padding: 20px;
   }
 }
+
+/* HASIL LAPORAN */
+#searchForm {
+  background: #fff;
+  padding: 30px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+#searchForm label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+#searchForm input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+#searchForm button {
+  width: 100%;
+  margin-top: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+#resultBox {
+  margin-top: 25px;
+  padding: 22px;
+  background: #eaf2fc;
+  border-radius: 12px;
+}
