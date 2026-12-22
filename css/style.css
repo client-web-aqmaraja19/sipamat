@@ -382,3 +382,24 @@ footer small {
   background: #eaf2fc;
   border-radius: 12px;
 }
+
+/* ADMIN LOGIN */
+.admin-login {
+  background: #fff;
+  padding: 35px 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+#googleButton {
+  display: flex;
+  justify-content: center;
+}
+
+#loginMessage {
+  margin-top: 20px;
+  color: #64748b;
+  font-size: 14px;
+}
