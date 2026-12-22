@@ -1,1 +1,282 @@
 
+:root {
+  --primary: #123f89;
+  --secondary: #1769c2;
+  --light: #eaf2fc;
+  --yellow: #ffc928;
+  --dark: #172b4d;
+  --muted: #64748b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--dark);
+  background: #fff;
+  line-height: 1.6;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+/* NAVBAR */
+.navbar {
+  background: white;
+  border-bottom: 1px solid #e8edf5;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-content {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--primary);
+  font-size: 21px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brand-icon {
+  background: var(--primary);
+  color: white;
+  padding: 5px 12px;
+  border-radius: 9px;
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* HERO */
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%, #2876c7 0, transparent 35%),
+    linear-gradient(120deg, #123f89, #1769c2);
+  color: white;
+  padding: 105px 0;
+}
+
+.hero-content {
+  max-width: 1120px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--yellow);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 5vw, 55px);
+  line-height: 1.2;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+
+.hero h1 span {
+  color: var(--yellow);
+}
+
+.hero p {
+  max-width: 580px;
+  color: #e0ecff;
+  font-size: 16px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+/* BUTTON */
+.btn {
+  padding: 13px 23px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-yellow {
+  background: var(--yellow);
+  color: #172b4d;
+}
+
+.btn-outline {
+  border: 1px solid white;
+  color: white;
+}
+
+/* FEATURES */
+.features {
+  padding-top: 85px;
+  padding-bottom: 95px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-heading span {
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.feature-card {
+  padding: 28px;
+  border: 1px solid #e6edf7;
+  border-radius: 13px;
+  box-shadow: 0 5px 20px #123f890a;
+  transition: .2s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #123f8918;
+}
+
+.feature-icon {
+  background: var(--light);
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+.feature-card h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.feature-card a {
+  color: var(--secondary);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* FOOTER */
+footer {
+  background: #102e61;
+  color: white;
+  text-align: center;
+  padding: 35px 0;
+}
+
+footer p {
+  color: #d0def3;
+  font-size: 13px;
+}
+
+footer small {
+  display: block;
+  margin-top: 15px;
+  color: #b6c9e6;
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .nav-content {
+    min-height: 65px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 75px 0;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features {
+    padding-top: 60px;
+  }
+}
+
+@media (max-width: 420px) {
+  nav a {
+    font-size: 11px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    text-align: center;
+  }
+}
