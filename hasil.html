@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Laporan | SIPAMAT</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-content">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">S</span>
+      SIPAMAT
+    </a>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="laporan.html">Buat Laporan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container form-section">
+
+  <div class="section-heading">
+    <span>PEMANTAUAN PERMINTAAN</span>
+    <h2>Lihat Hasil Laporan</h2>
+    <p>Masukkan ID permintaan untuk melihat status pengajuan.</p>
+  </div>
+
+  <form id="searchForm">
+
+    <label>ID Permintaan</label>
+    <input
+      type="text"
+      id="requestId"
+      placeholder="Contoh: SIPAMAT/REQ/2026/0001"
+      required
+    >
+
+    <button type="submit" class="btn btn-yellow">
+      Cari Permintaan
+    </button>
+
+  </form>
+
+  <div id="resultBox" hidden>
+    <h3>Informasi Permintaan</h3>
+    <p id="resultMessage"></p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>SIPAMAT</strong>
+    <p>Sistem Informasi Permintaan Material</p>
+  </div>
+</footer>
+
+</body>
+</html>
