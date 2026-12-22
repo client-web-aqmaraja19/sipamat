@@ -1,1 +1,76 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator | SIPAMAT</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-content">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">S</span>
+      SIPAMAT
+    </a>
+    <nav>
+      <a href="index.html">Beranda</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container form-section">
+
+  <div class="section-heading">
+    <span>ADMINISTRATOR AREA</span>
+    <h2>Login Administrator</h2>
+    <p>Masuk menggunakan akun Google administrator yang terdaftar.</p>
+  </div>
+
+  <section class="admin-login">
+    <div id="googleButton"></div>
+    <p id="loginMessage">
+      Silakan masuk menggunakan akun Google.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>SIPAMAT</strong>
+    <p>Sistem Informasi Permintaan Material</p>
+  </div>
+</footer>
+
+<script>
+const GOOGLE_CLIENT_ID = "MASUKKAN_CLIENT_ID_ANDA";
+
+window.onload = function () {
+  google.accounts.id.initialize({
+    client_id: GOOGLE_CLIENT_ID,
+    callback: handleGoogleLogin
+  });
+
+  google.accounts.id.renderButton(
+    document.getElementById("googleButton"),
+    {
+      theme: "outline",
+      size: "large",
+      width: 280
+    }
+  );
+};
+
+function handleGoogleLogin(response) {
+  document.getElementById("loginMessage").textContent =
+    "Google Sign-In berhasil. Verifikasi administrator akan diaktifkan pada tahap backend.";
+}
+</script>
+
+</body>
+</html>
