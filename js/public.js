@@ -19,25 +19,3 @@ async function testConnection() {
 testConnection();
 
 
-async function testPostConnection() {
-  try {
-    const response = await fetch(SIPAMAT_CONFIG.API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
-      body: JSON.stringify({
-        action: "ping"
-      })
-    });
-
-    const result = await response.json();
-
-    console.log("POST TEST:", result);
-
-  } catch (error) {
-    console.error("POST gagal:", error);
-  }
-}
-
-testPostConnection();
