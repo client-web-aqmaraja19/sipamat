@@ -138,6 +138,9 @@ import {
   signInWithEmailAndPassword,
   signOut
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  
+// Variabel untuk URL dokumen sementara
+let activeDocumentUrl = null;
 
 const form = document.getElementById("loginForm");
 const message = document.getElementById("loginMessage");
