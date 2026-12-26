@@ -198,6 +198,9 @@ form.addEventListener("submit", async (event) => {
       } finally {
         sessionStorage.removeItem("SIPAMAT_SESSION");
         sessionStorage.removeItem("SIPAMAT_ADMIN");
+        document.getElementById("adminDashboard").hidden = true;
+        document.getElementById("logoutButton").hidden = true;
+        document.getElementById("loginForm").hidden = false;
 
         await signOut(auth);
 
