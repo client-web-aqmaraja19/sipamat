@@ -722,3 +722,22 @@ footer small {
     padding: 18px;
   }
 }
+/* Report Card Alignment */
+
+.report-card {
+  align-items: stretch;
+  text-align: left;
+  margin-left: 0;
+}
+
+.report-number,
+.report-card h3,
+.report-details {
+  text-align: left;
+  width: 100%;
+}
+
+.report-status {
+  align-self: flex-end;
+  margin-top: auto;
+}
