@@ -71,8 +71,20 @@
       </header>
 
       <div class="dashboard-content">
-        <h3>Manajemen Pengajuan</h3>
-        <p>Selamat datang di panel administrasi SIPAMAT.</p>
+        <div class="admin-requests-header">
+          <div>
+            <h3>Manajemen Pengajuan</h3>
+            <p>Kelola seluruh permintaan material SIPAMAT.</p>
+         </div>
+
+         <button type="button" id="refreshRequests">
+           Muat Ulang
+         </button>
+        </div>
+
+        <div id="adminRequestsList" class="admin-requests-list">
+         <p>Memuat pengajuan...</p>
+        </div>
       </div>
     </section>
 
