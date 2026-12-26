@@ -141,6 +141,8 @@ form.addEventListener("submit", async (event) => {
 
     message.textContent =
       "Login berhasil. Selamat datang, " + result.fullName + "!";
+    document.getElementById("loginForm").hidden = true;
+    document.getElementById("logoutButton").hidden = false;
   } catch (error) {
     console.error(error);
 
