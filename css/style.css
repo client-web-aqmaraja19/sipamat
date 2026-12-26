@@ -824,3 +824,9 @@ footer small {
     align-items: flex-start;
   }
 }
+.admin-section {
+  max-width: 1200px;
+  width: 100%;
+  padding-top: 55px;
+  padding-bottom: 70px;
+}
