@@ -151,7 +151,37 @@ form.addEventListener("submit", async (event) => {
     button.disabled = false;
     button.textContent = "Masuk";
   }
-});
+  });
+
+  document.getElementById("logoutButton")
+    .addEventListener("click", async () => {
+      const sessionToken =
+        sessionStorage.getItem("SIPAMAT_SESSION");
+
+      try {
+        if (sessionToken) {
+          await fetch(SIPAMAT_CONFIG.API_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify({
+              action: "adminLogout",
+              sessionToken
+            })
+          });
+        }
+      } catch (error) {
+        console.error("Gagal menghubungi server:", error);
+      } finally {
+        sessionStorage.removeItem("SIPAMAT_SESSION");
+        sessionStorage.removeItem("SIPAMAT_ADMIN");
+
+        await signOut(auth);
+
+        window.location.reload();
+      }
+   });
 </script>
 
 </body>
