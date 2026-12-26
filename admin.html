@@ -210,8 +210,17 @@ async function loadAdminRequests() {
         details.appendChild(item);
       });
 
-      card.append(heading, title, details);
-      list.appendChild(card);
+      const detailButton = document.createElement("button");
+        detailButton.type = "button";
+        detailButton.className = "view-detail-button";
+        detailButton.textContent = "Lihat Detail";
+
+        detailButton.addEventListener("click", () => {
+          openRequestDetail(request.requestId);
+        });
+
+        card.append(heading, title, details, detailButton);
+        list.appendChild(card);
     });
 
   } catch (error) {
@@ -220,6 +229,46 @@ async function loadAdminRequests() {
   }
 }
 
+// =====================================
+// LOAD REQUEST DETAIL
+// =====================================
+
+async function openRequestDetail(requestId) {
+  try {
+    const sessionToken =
+      sessionStorage.getItem("SIPAMAT_SESSION");
+
+    const response = await fetch(SIPAMAT_CONFIG.API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "getAdminRequestDetail",
+        sessionToken,
+        requestId
+      })
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error(
+        result.message || "Gagal mengambil detail pengajuan."
+      );
+    }
+
+    console.log("Detail Pengajuan:", result.request);
+
+    // Tampilan detail akan kita buat pada langkah berikutnya.
+
+  } catch (error) {
+    console.error("Request Detail Error:", error);
+    alert(error.message || "Gagal membuka detail pengajuan.");
+  }
+}
+
+  
 // =====================================
 // REFRESH REQUESTS
 // =====================================
