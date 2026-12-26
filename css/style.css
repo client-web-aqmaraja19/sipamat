@@ -590,3 +590,135 @@ footer small {
     grid-template-columns: 1fr;
   }
 }
+
+/* =================================
+   SIPAMAT PUBLIC REPORTS
+================================= */
+
+.public-statistics,
+.public-reports {
+  width: 100%;
+  margin-top: 32px;
+}
+
+.public-statistics h2,
+.public-reports h2 {
+  margin-bottom: 20px;
+  color: #172B4D;
+  font-size: 21px;
+}
+
+/* Report List */
+
+.reports-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Report Card */
+
+.report-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.report-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.report-number {
+  margin: 0;
+  color: #64748B;
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.report-card h3 {
+  margin: 0;
+  color: #0D47A1;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.report-details {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.report-details p {
+  margin: 0;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.report-details strong {
+  color: #172B4D;
+  font-weight: 600;
+}
+
+/* Status */
+
+.report-status {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-submitted {
+  background: #FFF4D6;
+  color: #946200;
+}
+
+.status-review {
+  background: #DBEAFE;
+  color: #1D4ED8;
+}
+
+.status-approved {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.status-rejected {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.status-processing {
+  background: #EDE9FE;
+  color: #6D28D9;
+}
+
+.status-completed {
+  background: #CCFBF1;
+  color: #115E59;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .reports-list {
+    grid-template-columns: 1fr;
+  }
+
+  .report-card {
+    padding: 18px;
+  }
+}
