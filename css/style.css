@@ -491,3 +491,6 @@ footer small {
     margin: 22px auto;
   }
 }
+[hidden] {
+  display: none !important;
+}
