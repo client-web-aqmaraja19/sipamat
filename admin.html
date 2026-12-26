@@ -118,6 +118,21 @@ form.addEventListener("submit", async (event) => {
       throw new Error(result.message || "Akses administrator ditolak.");
     }
 
+    sessionStorage.setItem(
+      "SIPAMAT_SESSION",
+      result.sessionToken
+    );
+
+    sessionStorage.setItem(
+      "SIPAMAT_ADMIN",
+      JSON.stringify({
+        adminId: result.adminId,
+        fullName: result.fullName,
+        role: result.role,
+        expiresAt: result.expiresAt
+      })
+    );
+
     message.textContent =
       "Login berhasil. Selamat datang, " + result.fullName + "!";
   } catch (error) {
