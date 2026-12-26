@@ -337,8 +337,21 @@ async function openRequestDetail(requestId) {
       grid.appendChild(item);
     });
 
-    content.replaceChildren(grid);
+    const documentInfo = document.createElement("div");
+    documentInfo.className = "request-detail-document";
 
+    const documentHeading = document.createElement("strong");
+    documentHeading.textContent = "Dokumen Pendukung";
+
+    const documentStatus = document.createElement("p");
+
+    documentStatus.textContent = request.documentAvailable
+      ? "Dokumen tersedia"
+      : "Dokumen tidak tersedia";
+
+    documentInfo.append(documentHeading, documentStatus);
+
+    content.replaceChildren(grid, documentInfo);
   } catch (error) {
     console.error("Request Detail Error:", error);
 
