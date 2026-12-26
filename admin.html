@@ -345,11 +345,99 @@ async function openRequestDetail(requestId) {
 
     const documentStatus = document.createElement("p");
 
-    documentStatus.textContent = request.documentAvailable
-      ? "Dokumen tersedia"
-      : "Dokumen tidak tersedia";
+    documentInfo.appendChild(documentHeading);
 
-    documentInfo.append(documentHeading, documentStatus);
+    if (request.documentAvailable) {
+      documentStatus.textContent = "Dokumen tersedia.";
+
+      const documentLink = document.createElement("a");
+      documentLink.className = "view-document-button";
+      documentLink.textContent = "Lihat Dokumen";
+      documentLink.href = "#";
+      documentLink.target = "_blank";
+      documentLink.rel = "noopener noreferrer";
+
+      documentLink.addEventListener("click", async (event) => {
+        event.preventDefault();
+
+        documentLink.textContent = "Memuat dokumen...";
+        documentLink.style.pointerEvents = "none";
+
+        try {
+          const documentResponse = await fetch(
+            SIPAMAT_CONFIG.API_URL,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+              },
+              body: JSON.stringify({
+                action: "getAdminRequestDocument",
+                sessionToken: sessionStorage.getItem("SIPAMAT_SESSION"),
+                requestId
+              })
+            }
+          );
+
+          const documentResult = await documentResponse.json();
+
+          if (!documentResult.success) {
+            throw new Error(
+              documentResult.message || "Gagal mengambil dokumen."
+            );
+          }
+
+          const allowedTypes = [
+            "application/pdf",
+            "image/jpeg",
+            "image/png"
+          ];
+
+          if (!allowedTypes.includes(documentResult.mimeType)) {
+            throw new Error("Format dokumen tidak didukung.");
+          }
+
+          const binary = atob(documentResult.base64);
+
+          const bytes = new Uint8Array(binary.length);
+
+          for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+
+          const blob = new Blob([bytes], {
+            type: documentResult.mimeType
+          });
+
+          if (activeDocumentUrl) {
+            URL.revokeObjectURL(activeDocumentUrl);
+          }
+
+          activeDocumentUrl = URL.createObjectURL(blob);
+
+          documentLink.href = activeDocumentUrl;
+          documentLink.textContent = "Buka Dokumen";
+          documentLink.style.pointerEvents = "auto";
+
+          // Buka dokumen pada tab baru
+          documentLink.click();
+
+        } catch (error) {
+          console.error("Document Preview Error:", error);
+
+          documentLink.textContent = "Gagal memuat dokumen";
+          documentLink.style.pointerEvents = "auto";
+
+          alert(error.message || "Gagal membuka dokumen.");
+        }
+      });
+
+      documentInfo.append(documentStatus, documentLink);
+
+    } else {
+      documentStatus.textContent = "Dokumen tidak tersedia.";
+      documentInfo.appendChild(documentStatus);
+    }
 
     content.replaceChildren(grid, documentInfo);
   } catch (error) {
