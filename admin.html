@@ -157,6 +157,12 @@ form.addEventListener("submit", async (event) => {
       "Login berhasil. Selamat datang, " + result.fullName + "!";
     document.getElementById("loginForm").hidden = true;
     document.getElementById("logoutButton").hidden = false;
+    const dashboard = document.getElementById("adminDashboard");
+
+    dashboard.hidden = false;
+
+    document.getElementById("adminIdentity").textContent =
+      result.fullName + " (" + result.role + ")";
   } catch (error) {
     console.error(error);
 
