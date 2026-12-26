@@ -921,3 +921,37 @@ footer small {
     width: auto;
   }
 }
+@media (max-width: 768px) {
+  .admin-section {
+    padding: 30px 16px 45px;
+  }
+
+  .dashboard-header {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .dashboard-content {
+    padding: 0;
+  }
+
+  .admin-requests-header {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .admin-request-card {
+    padding: 16px;
+  }
+
+  .admin-requests-list {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-section {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
