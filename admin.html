@@ -383,6 +383,10 @@ form.addEventListener("submit", async (event) => {
     const password =
       document.getElementById("password").value;
 
+    console.log("Firebase Project:", auth.app.options.projectId);
+    console.log("Firebase Auth Domain:", auth.app.options.authDomain);
+    console.log("Login Email:", email);
+
     const credential = await signInWithEmailAndPassword(
       auth,
       email,
