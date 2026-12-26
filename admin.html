@@ -22,14 +22,17 @@
 </header>
 
 <main class="container admin-section">
+
   <div class="section-heading">
     <span>ADMINISTRATOR AREA</span>
     <h2>Login Administrator</h2>
     <p>Masuk menggunakan akun administrator SIPAMAT.</p>
   </div>
 
-  <section class="admin-login">
+  <!-- LOGIN -->
+  <section class="admin-login" id="loginSection">
     <form id="loginForm">
+
       <div class="form-group">
         <label for="email">Email</label>
         <input
@@ -55,43 +58,48 @@
       <button type="submit" id="loginButton">
         Masuk
       </button>
+
     </form>
-
-
-    <button type="button" id="logoutButton" hidden>
-      Logout
-    </button>
-
-    <section id="adminDashboard" hidden>
-      <header class="dashboard-header">
-        <div>
-          <h2>Dashboard SIPAMAT</h2>
-          <p id="adminIdentity"></p>
-        </div>
-      </header>
-
-      <div class="dashboard-content">
-        <div class="admin-requests-header">
-          <div>
-            <h3>Manajemen Pengajuan</h3>
-            <p>Kelola seluruh permintaan material SIPAMAT.</p>
-         </div>
-
-         <button type="button" id="refreshRequests">
-           Muat Ulang
-         </button>
-        </div>
-
-        <div id="adminRequestsList" class="admin-requests-list">
-         <p>Memuat pengajuan...</p>
-        </div>
-      </div>
-    </section>
 
     <p id="loginMessage" role="status">
       Silakan masukkan email dan password.
     </p>
   </section>
+
+  <!-- DASHBOARD -->
+  <section id="adminDashboard" hidden>
+
+    <header class="dashboard-header">
+      <div>
+        <h2>Dashboard SIPAMAT</h2>
+        <p id="adminIdentity"></p>
+      </div>
+
+      <button type="button" id="logoutButton">
+        Logout
+      </button>
+    </header>
+
+    <div class="dashboard-content">
+
+      <div class="admin-requests-header">
+        <div>
+          <h3>Manajemen Pengajuan</h3>
+          <p>Kelola seluruh permintaan material SIPAMAT.</p>
+        </div>
+
+        <button type="button" id="refreshRequests">
+          Muat Ulang
+        </button>
+      </div>
+
+      <div id="adminRequestsList" class="admin-requests-list">
+        <p>Memuat pengajuan...</p>
+      </div>
+
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -100,8 +108,9 @@
     <p>Sistem Informasi Permintaan Material</p>
   </div>
 </footer>
-  
+
 <script src="js/config.js"></script>
+
 <script type="module">
 import { auth } from "./js/firebase.js";
 
@@ -113,6 +122,14 @@ import {
 const form = document.getElementById("loginForm");
 const message = document.getElementById("loginMessage");
 const button = document.getElementById("loginButton");
+
+const loginSection = document.getElementById("loginSection");
+const dashboard = document.getElementById("adminDashboard");
+const logoutButton = document.getElementById("logoutButton");
+
+// =====================================
+// LOAD ADMIN REQUESTS
+// =====================================
 
 async function loadAdminRequests() {
   const list = document.getElementById("adminRequestsList");
@@ -128,7 +145,7 @@ async function loadAdminRequests() {
       },
       body: JSON.stringify({
         action: "getAdminRequests",
-        sessionToken: sessionToken
+        sessionToken
       })
     });
 
@@ -167,6 +184,7 @@ async function loadAdminRequests() {
       const status = document.createElement("span");
       status.className =
         "report-status status-" + request.status.toLowerCase();
+
       status.textContent =
         statusLabels[request.status] || request.status;
 
@@ -189,7 +207,7 @@ async function loadAdminRequests() {
 
       fields.forEach(([label, value]) => {
         const item = document.createElement("p");
-        item.textContent = label + ": " + value;
+        item.textContent = label + ": " + (value ?? "-");
         details.appendChild(item);
       });
 
@@ -203,15 +221,25 @@ async function loadAdminRequests() {
   }
 }
 
+// =====================================
+// REFRESH REQUESTS
+// =====================================
+
 document.getElementById("refreshRequests")
   .addEventListener("click", loadAdminRequests);
-  
+
+// =====================================
+// ADMIN LOGIN
+// =====================================
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   button.disabled = true;
   button.textContent = "Memeriksa...";
   message.textContent = "Sedang memverifikasi akun...";
+
+  let firebaseSignedIn = false;
 
   try {
     const email = document.getElementById("email").value.trim();
@@ -223,6 +251,8 @@ form.addEventListener("submit", async (event) => {
       password
     );
 
+    firebaseSignedIn = true;
+
     const idToken = await credential.user.getIdToken();
 
     const response = await fetch(SIPAMAT_CONFIG.API_URL, {
@@ -232,7 +262,7 @@ form.addEventListener("submit", async (event) => {
       },
       body: JSON.stringify({
         action: "adminLogin",
-        idToken: idToken
+        idToken
       })
     });
 
@@ -259,60 +289,67 @@ form.addEventListener("submit", async (event) => {
 
     message.textContent =
       "Login berhasil. Selamat datang, " + result.fullName + "!";
-    document.getElementById("loginForm").hidden = true;
-    document.getElementById("logoutButton").hidden = false;
-    const dashboard = document.getElementById("adminDashboard");
 
+    loginSection.hidden = true;
     dashboard.hidden = false;
+    logoutButton.hidden = false;
 
     document.getElementById("adminIdentity").textContent =
       result.fullName + " (" + result.role + ")";
-    
+
     await loadAdminRequests();
-      } catch (error) {
-        console.error(error);
 
-        message.textContent =
-          "Login gagal. Periksa email dan password Anda.";
+  } catch (error) {
+    console.error("Login Error:", error);
 
-      } finally {
-        button.disabled = false;
-        button.textContent = "Masuk";
-      }
-  });
+    message.textContent =
+      "Login gagal. " + (error.message || "Periksa akun Anda.");
 
-  document.getElementById("logoutButton")
-    .addEventListener("click", async () => {
-      const sessionToken =
-        sessionStorage.getItem("SIPAMAT_SESSION");
+    if (firebaseSignedIn) {
+      await signOut(auth);
+    }
 
-      try {
-        if (sessionToken) {
-          await fetch(SIPAMAT_CONFIG.API_URL, {
-            method: "POST",
-            headers: {
-              "Content-Type": "text/plain;charset=utf-8"
-            },
-            body: JSON.stringify({
-              action: "adminLogout",
-              sessionToken
-            })
-          });
-        }
-      } catch (error) {
-        console.error("Gagal menghubungi server:", error);
-      } finally {
-        sessionStorage.removeItem("SIPAMAT_SESSION");
-        sessionStorage.removeItem("SIPAMAT_ADMIN");
-        document.getElementById("adminDashboard").hidden = true;
-        document.getElementById("logoutButton").hidden = true;
-        document.getElementById("loginForm").hidden = false;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Masuk";
+  }
+});
 
-        await signOut(auth);
+// =====================================
+// ADMIN LOGOUT
+// =====================================
 
-        window.location.reload();
-      }
-   });
+logoutButton.addEventListener("click", async () => {
+  const sessionToken =
+    sessionStorage.getItem("SIPAMAT_SESSION");
+
+  try {
+    if (sessionToken) {
+      await fetch(SIPAMAT_CONFIG.API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify({
+          action: "adminLogout",
+          sessionToken
+        })
+      });
+    }
+
+  } catch (error) {
+    console.error("Gagal menghubungi server:", error);
+
+  } finally {
+    sessionStorage.removeItem("SIPAMAT_SESSION");
+    sessionStorage.removeItem("SIPAMAT_ADMIN");
+
+    await signOut(auth);
+
+    window.location.reload();
+  }
+});
+
 </script>
 
 </body>
