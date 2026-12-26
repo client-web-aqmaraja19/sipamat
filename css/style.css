@@ -719,22 +719,8 @@ footer small {
   }
 
   .report-card {
-    padding: 18px;
-    align-items: stretch;
-    text-align: left;
-    margin-left: 0;
+    padding: 18px
   }
-  .report-number,
-  .report-card h3,
-  .report-details {
-    text-align: left;
-    width: 100%;
-  }
-  .report-status {
-    align-self: flex-end;
-    margin-top: auto;
-  }
-
 }
 /* Report Card Alignment */
 
@@ -754,4 +740,26 @@ footer small {
 .report-status {
   align-self: flex-end;
   margin-top: auto;
+}
+/* Public Statistics - Mobile */
+@media (max-width: 600px) {
+  .dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card {
+    min-width: 0;
+    padding: 16px 12px;
+  }
+
+  .stat-card h4 {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .stat-card p {
+    font-size: 24px;
+  }
 }
