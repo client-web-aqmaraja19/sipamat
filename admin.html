@@ -254,6 +254,19 @@ async function loadAdminRequests() {
 // =====================================
 
 async function openRequestDetail(requestId) {
+  const panel = document.getElementById("requestDetailPanel");
+  const content = document.getElementById("requestDetailContent");
+  const requestIdElement = document.getElementById("detailRequestId");
+
+  panel.hidden = false;
+  content.textContent = "Memuat detail pengajuan...";
+  requestIdElement.textContent = requestId;
+
+  panel.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
   try {
     const sessionToken =
       sessionStorage.getItem("SIPAMAT_SESSION");
@@ -278,7 +291,45 @@ async function openRequestDetail(requestId) {
       );
     }
 
-    console.log("Detail Pengajuan:", result.request);
+    const request = result.request;
+
+    const fields = [
+      ["Nama Pemohon", request.requesterName],
+      ["Unit Pemohon", request.requesterUnit],
+      ["Lokasi Pekerjaan", request.workLocation],
+      ["Nama Material", request.materialName],
+      ["Jumlah", request.quantity + " " + request.unit],
+      ["Tanggal Kebutuhan", request.needDate],
+      ["Tujuan Permintaan", request.purpose],
+      ["Status", request.status],
+      ["Tanggal Pengajuan", request.createdAt]
+    ];
+
+    const grid = document.createElement("div");
+    grid.className = "request-detail-grid";
+
+    fields.forEach(([label, value]) => {
+      const item = document.createElement("div");
+      item.className = "request-detail-item";
+
+      const heading = document.createElement("strong");
+      heading.textContent = label;
+
+      const text = document.createElement("p");
+      text.textContent = value ?? "-";
+
+      item.append(heading, text);
+      grid.appendChild(item);
+    });
+
+    content.replaceChildren(grid);
+
+  } catch (error) {
+    console.error("Request Detail Error:", error);
+    content.textContent =
+      error.message || "Gagal membuka detail pengajuan.";
+  }
+}
 
     // Tampilan detail akan kita buat pada langkah berikutnya.
 
