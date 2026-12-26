@@ -720,7 +720,21 @@ footer small {
 
   .report-card {
     padding: 18px;
+    align-items: stretch;
+    text-align: left;
+    margin-left: 0;
   }
+  .report-number,
+  .report-card h3,
+  .report-details {
+    text-align: left;
+    width: 100%;
+  }
+  .report-status {
+    align-self: flex-end;
+    margin-top: auto;
+  }
+
 }
 /* Report Card Alignment */
 
