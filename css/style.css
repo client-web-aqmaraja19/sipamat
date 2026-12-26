@@ -955,3 +955,43 @@ footer small {
     padding-right: 14px;
   }
 }
+
+/* REQUEST DETAIL PANEL */
+
+.request-detail-panel {
+  width: 100%;
+  margin-top: 28px;
+  padding: 24px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+}
+
+.request-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.request-detail-header h3 {
+  margin: 0 0 6px;
+  color: #0D47A1;
+}
+
+.request-detail-header p {
+  margin: 0;
+  color: #64748B;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .request-detail-panel {
+    padding: 16px;
+  }
+
+  .request-detail-header {
+    align-items: flex-start;
+  }
+}
