@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,8 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Administrator | SIPAMAT</title>
   <link rel="stylesheet" href="css/style.css">
-
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 
@@ -23,20 +22,45 @@
 </header>
 
 <main class="container form-section">
-
   <div class="section-heading">
     <span>ADMINISTRATOR AREA</span>
     <h2>Login Administrator</h2>
-    <p>Masuk menggunakan akun Google administrator yang terdaftar.</p>
+    <p>Masuk menggunakan akun administrator SIPAMAT.</p>
   </div>
 
   <section class="admin-login">
-    <div id="googleButton"></div>
-    <p id="loginMessage">
-      Silakan masuk menggunakan akun Google.
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="admin@email.com"
+          autocomplete="username"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Masukkan password"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <button type="submit" id="loginButton">
+        Masuk
+      </button>
+    </form>
+
+    <p id="loginMessage" role="status">
+      Silakan masukkan email dan password.
     </p>
   </section>
-
 </main>
 
 <footer>
@@ -46,30 +70,45 @@
   </div>
 </footer>
 
-<script>
-const GOOGLE_CLIENT_ID = "MASUKKAN_CLIENT_ID_ANDA";
+<script type="module">
+import { auth } from "./js/firebase.js";
 
-window.onload = function () {
-  google.accounts.id.initialize({
-    client_id: GOOGLE_CLIENT_ID,
-    callback: handleGoogleLogin
-  });
+import {
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-  google.accounts.id.renderButton(
-    document.getElementById("googleButton"),
-    {
-      theme: "outline",
-      size: "large",
-      width: 280
-    }
-  );
-};
+const form = document.getElementById("loginForm");
+const message = document.getElementById("loginMessage");
+const button = document.getElementById("loginButton");
 
-function handleGoogleLogin(response) {
-  document.getElementById("loginMessage").textContent =
-    "Google Sign-In berhasil. Verifikasi administrator akan diaktifkan pada tahap backend.";
-}
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  button.disabled = true;
+  button.textContent = "Memeriksa...";
+  message.textContent = "Sedang memverifikasi akun...";
+
+  try {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    await signInWithEmailAndPassword(auth, email, password);
+
+    message.textContent =
+      "Autentikasi Firebase berhasil. Menunggu verifikasi akses backend SIPAMAT.";
+
+  } catch (error) {
+    console.error(error);
+
+    message.textContent =
+      "Login gagal. Periksa email dan password Anda.";
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Masuk";
+  }
+});
 </script>
-<script src="js/config.js"></script>
+
 </body>
 </html>
