@@ -114,6 +114,98 @@ const form = document.getElementById("loginForm");
 const message = document.getElementById("loginMessage");
 const button = document.getElementById("loginButton");
 
+async function loadAdminRequests() {
+  const list = document.getElementById("adminRequestsList");
+  const sessionToken = sessionStorage.getItem("SIPAMAT_SESSION");
+
+  list.textContent = "Memuat pengajuan...";
+
+  try {
+    const response = await fetch(SIPAMAT_CONFIG.API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "getAdminRequests",
+        sessionToken: sessionToken
+      })
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error(result.message || "Gagal mengambil pengajuan.");
+    }
+
+    list.replaceChildren();
+
+    if (!result.requests.length) {
+      list.textContent = "Belum ada pengajuan material.";
+      return;
+    }
+
+    const statusLabels = {
+      SUBMITTED: "Menunggu Verifikasi",
+      REVIEW: "Sedang Ditinjau",
+      APPROVED: "Disetujui",
+      REJECTED: "Ditolak",
+      PROCESSING: "Sedang Diproses",
+      COMPLETED: "Selesai"
+    };
+
+    result.requests.forEach(request => {
+      const card = document.createElement("article");
+      card.className = "admin-request-card";
+
+      const heading = document.createElement("div");
+      heading.className = "admin-request-heading";
+
+      const number = document.createElement("strong");
+      number.textContent = request.requestId;
+
+      const status = document.createElement("span");
+      status.className =
+        "report-status status-" + request.status.toLowerCase();
+      status.textContent =
+        statusLabels[request.status] || request.status;
+
+      heading.append(number, status);
+
+      const title = document.createElement("h4");
+      title.textContent = request.purpose;
+
+      const details = document.createElement("div");
+      details.className = "admin-request-details";
+
+      const fields = [
+        ["Pemohon", request.requesterName],
+        ["Unit", request.requesterUnit],
+        ["Material", request.materialName],
+        ["Jumlah", request.quantity + " " + request.unit],
+        ["Lokasi", request.workLocation],
+        ["Tanggal Pengajuan", request.createdAt]
+      ];
+
+      fields.forEach(([label, value]) => {
+        const item = document.createElement("p");
+        item.textContent = label + ": " + value;
+        details.appendChild(item);
+      });
+
+      card.append(heading, title, details);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Admin Requests Error:", error);
+    list.textContent = error.message || "Gagal memuat pengajuan.";
+  }
+}
+
+document.getElementById("refreshRequests")
+  .addEventListener("click", loadAdminRequests);
+  
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -175,6 +267,8 @@ form.addEventListener("submit", async (event) => {
 
     document.getElementById("adminIdentity").textContent =
       result.fullName + " (" + result.role + ")";
+    
+    await loadAdminRequests();
       } catch (error) {
         console.error(error);
 
