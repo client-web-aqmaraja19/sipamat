@@ -163,40 +163,6 @@ form.addEventListener("submit", async (event) => {
 
     document.getElementById("adminIdentity").textContent =
       result.fullName + " (" + result.role + ")";
-    try {
-      const dashboardResponse = await fetch(SIPAMAT_CONFIG.API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8"
-        },
-        body: JSON.stringify({
-          action: "getAdminDashboard",
-          sessionToken: result.sessionToken
-        })
-      });
-
-      const stats = await dashboardResponse.json();
-
-      if (!stats.success) {
-        throw new Error(stats.message || "Gagal mengambil statistik.");
-      }
-
-      document.getElementById("totalRequests").textContent =
-        stats.totalRequests;
-
-      document.getElementById("pendingRequests").textContent =
-        stats.pendingRequests;
-
-      document.getElementById("approvedRequests").textContent =
-        stats.approvedRequests;
-
-      document.getElementById("completedRequests").textContent =
-        stats.completedRequests;
-
-    } catch (error) {
-      console.error("Dashboard error:", error);
-      message.textContent = "Login berhasil, tetapi statistik gagal dimuat.";
-    }
       } catch (error) {
         console.error(error);
 
