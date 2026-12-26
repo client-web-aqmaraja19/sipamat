@@ -139,6 +139,7 @@ async function loadPublicReports() {
       };
 
       addInfo("Tanggal Dibuat", report.createdAt);
+      addInfo("Jenis Material", report.materialName);
       addInfo("Jumlah", report.quantity + " " + report.unit);
       addInfo("Lokasi", report.location);
 
