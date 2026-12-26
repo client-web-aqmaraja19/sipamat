@@ -403,3 +403,91 @@ footer small {
   color: #64748b;
   font-size: 14px;
 }
+
+/* ================================
+   ADMIN LOGIN
+================================ */
+
+.admin-login {
+  width: 100%;
+  max-width: 420px;
+  margin: 30px auto;
+  padding: 30px;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.admin-login form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.admin-login .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-login label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1E293B;
+}
+
+.admin-login input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #1E293B;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-login input:focus {
+  border-color: #0D47A1;
+  box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.12);
+}
+
+.admin-login button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #0D47A1;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.admin-login button:hover {
+  background: #083477;
+}
+
+.admin-login button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-login #loginMessage {
+  margin-top: 18px;
+  color: #64748B;
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .admin-login {
+    padding: 22px 18px;
+    margin: 22px auto;
+  }
+}
