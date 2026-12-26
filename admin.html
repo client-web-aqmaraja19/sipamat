@@ -130,6 +130,7 @@
 
 <script src="js/config.js"></script>
 
+
 <script type="module">
 import { auth } from "./js/firebase.js";
 
@@ -171,12 +172,14 @@ async function loadAdminRequests() {
     const result = await response.json();
 
     if (!result.success) {
-      throw new Error(result.message || "Gagal mengambil pengajuan.");
+      throw new Error(
+        result.message || "Gagal mengambil pengajuan."
+      );
     }
 
     list.replaceChildren();
 
-    if (!result.requests.length) {
+    if (!result.requests || result.requests.length === 0) {
       list.textContent = "Belum ada pengajuan material.";
       return;
     }
@@ -202,15 +205,16 @@ async function loadAdminRequests() {
 
       const status = document.createElement("span");
       status.className =
-        "report-status status-" + request.status.toLowerCase();
+        "report-status status-" +
+        String(request.status || "").toLowerCase();
 
       status.textContent =
-        statusLabels[request.status] || request.status;
+        statusLabels[request.status] || request.status || "-";
 
       heading.append(number, status);
 
       const title = document.createElement("h4");
-      title.textContent = request.purpose;
+      title.textContent = request.purpose || "-";
 
       const details = document.createElement("div");
       details.className = "admin-request-details";
@@ -219,7 +223,7 @@ async function loadAdminRequests() {
         ["Pemohon", request.requesterName],
         ["Unit", request.requesterUnit],
         ["Material", request.materialName],
-        ["Jumlah", request.quantity + " " + request.unit],
+        ["Jumlah", request.quantity + " " + (request.unit || "")],
         ["Lokasi", request.workLocation],
         ["Tanggal Pengajuan", request.createdAt]
       ];
@@ -231,21 +235,28 @@ async function loadAdminRequests() {
       });
 
       const detailButton = document.createElement("button");
-        detailButton.type = "button";
-        detailButton.className = "view-detail-button";
-        detailButton.textContent = "Lihat Detail";
+      detailButton.type = "button";
+      detailButton.className = "view-detail-button";
+      detailButton.textContent = "Lihat Detail";
 
-        detailButton.addEventListener("click", () => {
-          openRequestDetail(request.requestId);
-        });
+      detailButton.addEventListener("click", () => {
+        openRequestDetail(request.requestId);
+      });
 
-        card.append(heading, title, details, detailButton);
-        list.appendChild(card);
+      card.append(
+        heading,
+        title,
+        details,
+        detailButton
+      );
+
+      list.appendChild(card);
     });
 
   } catch (error) {
     console.error("Admin Requests Error:", error);
-    list.textContent = error.message || "Gagal memuat pengajuan.";
+    list.textContent =
+      error.message || "Gagal memuat pengajuan.";
   }
 }
 
@@ -293,12 +304,16 @@ async function openRequestDetail(requestId) {
 
     const request = result.request;
 
+    if (!request) {
+      throw new Error("Data detail pengajuan tidak ditemukan.");
+    }
+
     const fields = [
       ["Nama Pemohon", request.requesterName],
       ["Unit Pemohon", request.requesterUnit],
       ["Lokasi Pekerjaan", request.workLocation],
       ["Nama Material", request.materialName],
-      ["Jumlah", request.quantity + " " + request.unit],
+      ["Jumlah", request.quantity + " " + (request.unit || "")],
       ["Tanggal Kebutuhan", request.needDate],
       ["Tujuan Permintaan", request.purpose],
       ["Status", request.status],
@@ -326,19 +341,21 @@ async function openRequestDetail(requestId) {
 
   } catch (error) {
     console.error("Request Detail Error:", error);
+
     content.textContent =
       error.message || "Gagal membuka detail pengajuan.";
   }
-
-    // Tampilan detail akan kita buat pada langkah berikutnya.
-
-  } catch (error) {
-    console.error("Request Detail Error:", error);
-    alert(error.message || "Gagal membuka detail pengajuan.");
-  }
 }
 
-  
+// =====================================
+// CLOSE REQUEST DETAIL
+// =====================================
+
+document.getElementById("closeRequestDetail")
+  .addEventListener("click", () => {
+    document.getElementById("requestDetailPanel").hidden = true;
+  });
+
 // =====================================
 // REFRESH REQUESTS
 // =====================================
@@ -360,8 +377,11 @@ form.addEventListener("submit", async (event) => {
   let firebaseSignedIn = false;
 
   try {
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+    const email =
+      document.getElementById("email").value.trim();
+
+    const password =
+      document.getElementById("password").value;
 
     const credential = await signInWithEmailAndPassword(
       auth,
@@ -387,7 +407,9 @@ form.addEventListener("submit", async (event) => {
     const result = await response.json();
 
     if (!result.success) {
-      throw new Error(result.message || "Akses administrator ditolak.");
+      throw new Error(
+        result.message || "Akses administrator ditolak."
+      );
     }
 
     sessionStorage.setItem(
@@ -406,7 +428,8 @@ form.addEventListener("submit", async (event) => {
     );
 
     message.textContent =
-      "Login berhasil. Selamat datang, " + result.fullName + "!";
+      "Login berhasil. Selamat datang, " +
+      result.fullName + "!";
 
     loginSection.hidden = true;
     dashboard.hidden = false;
@@ -421,10 +444,15 @@ form.addEventListener("submit", async (event) => {
     console.error("Login Error:", error);
 
     message.textContent =
-      "Login gagal. " + (error.message || "Periksa akun Anda.");
+      "Login gagal. " +
+      (error.message || "Periksa akun Anda.");
 
     if (firebaseSignedIn) {
-      await signOut(auth);
+      try {
+        await signOut(auth);
+      } catch (signOutError) {
+        console.error("Firebase Sign Out Error:", signOutError);
+      }
     }
 
   } finally {
@@ -462,13 +490,18 @@ logoutButton.addEventListener("click", async () => {
     sessionStorage.removeItem("SIPAMAT_SESSION");
     sessionStorage.removeItem("SIPAMAT_ADMIN");
 
-    await signOut(auth);
+    try {
+      await signOut(auth);
+    } catch (error) {
+      console.error("Firebase Logout Error:", error);
+    }
 
     window.location.reload();
   }
 });
 
 </script>
+
 
 </body>
 </html>
