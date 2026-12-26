@@ -830,3 +830,11 @@ footer small {
   padding-top: 55px;
   padding-bottom: 70px;
 }
+
+#adminDashboard {
+  width: 100%;
+}
+
+.dashboard-content {
+  width: 100%;
+}
