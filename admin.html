@@ -271,6 +271,10 @@ async function openRequestDetail(requestId) {
   const panel = document.getElementById("requestDetailPanel");
   const content = document.getElementById("requestDetailContent");
   const requestIdElement = document.getElementById("detailRequestId");
+  if (activeDocumentUrl) {
+    URL.revokeObjectURL(activeDocumentUrl);
+    activeDocumentUrl = null;
+  }
 
   panel.hidden = false;
   content.textContent = "Memuat detail pengajuan...";
@@ -361,6 +365,11 @@ async function openRequestDetail(requestId) {
       documentLink.rel = "noopener noreferrer";
 
       documentLink.addEventListener("click", async (event) => {
+
+        if (documentLink.dataset.ready === "true") {
+          return;
+        }
+
         event.preventDefault();
 
         documentLink.textContent = "Memuat dokumen...";
@@ -420,11 +429,10 @@ async function openRequestDetail(requestId) {
 
           documentLink.href = activeDocumentUrl;
           documentLink.textContent = "Buka Dokumen";
+          documentLink.target = "_blank";
           documentLink.style.pointerEvents = "auto";
 
-          // Buka dokumen pada tab baru
-          documentLink.click();
-
+          documentLink.dataset.ready = "true";
         } catch (error) {
           console.error("Document Preview Error:", error);
 
