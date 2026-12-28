@@ -323,8 +323,8 @@ async function loadAdminRequests() {
       const requestId = document.createElement("small");
       requestId.textContent = "Pengajuan: " + activity.requestId;
 
-      const adminId = document.createElement("small");
-      adminId.textContent = "Administrator: " + activity.adminId;
+      const adminName = document.createElement("small");
+      adminName.textContent = "Administrator: " + activity.adminName;
 
       const timestamp = document.createElement("small");
       const date = new Date(activity.timestamp);
@@ -335,7 +335,7 @@ async function loadAdminRequests() {
             timeZone: "Asia/Jakarta"
           });
 
-      item.append(description, requestId, adminId, timestamp);
+      item.append(description, requestId, adminName, timestamp);
       activityList.appendChild(item);
     });
 
