@@ -315,6 +315,15 @@ async function openRequestDetail(requestId) {
       throw new Error("Data detail pengajuan tidak ditemukan.");
     }
 
+    const statusLabels = {
+      SUBMITTED: "Menunggu Verifikasi",
+      REVIEW: "Sedang Ditinjau",
+      APPROVED: "Disetujui",
+      REJECTED: "Ditolak",
+      PROCESSING: "Sedang Diproses",
+      COMPLETED: "Selesai"
+    };
+
     const fields = [
       ["Nama Pemohon", request.requesterName],
       ["Unit Pemohon", request.requesterUnit],
@@ -323,7 +332,7 @@ async function openRequestDetail(requestId) {
       ["Jumlah", request.quantity + " " + (request.unit || "")],
       ["Tanggal Kebutuhan", request.needDate],
       ["Tujuan Permintaan", request.purpose],
-      ["Status", request.status],
+      ["Status", statusLabels[request.status] || request.status],
       ["Tanggal Pengajuan", request.createdAt]
     ];
 
@@ -450,7 +459,112 @@ async function openRequestDetail(requestId) {
       documentInfo.appendChild(documentStatus);
     }
 
-    content.replaceChildren(grid, documentInfo);
+    const statusSection = document.createElement("div");
+    statusSection.className = "request-status-section";
+
+    const statusHeading = document.createElement("strong");
+    statusHeading.textContent = "Kelola Status Laporan";
+
+    const statusSelect = document.createElement("select");
+    statusSelect.id = "requestStatusSelect";
+
+    const statusOptions = [
+      ["SUBMITTED", "Menunggu Verifikasi"],
+      ["REVIEW", "Sedang Ditinjau"],
+      ["APPROVED", "Disetujui"],
+      ["REJECTED", "Ditolak"],
+      ["PROCESSING", "Sedang Diproses"],
+      ["COMPLETED", "Selesai"]
+    ];
+
+    statusOptions.forEach(([value, label]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+
+      if (value === request.status) {
+        option.selected = true;
+      }
+
+      statusSelect.appendChild(option);
+    });
+
+    const saveStatusButton = document.createElement("button");
+    saveStatusButton.type = "button";
+    saveStatusButton.textContent = "Simpan Perubahan";
+    saveStatusButton.className = "save-status-button";
+
+    statusSection.append(
+      statusHeading,
+      statusSelect,
+      saveStatusButton
+    );
+
+    content.replaceChildren(
+      grid,
+      documentInfo,
+      statusSection
+    );
+    // Periksa hak akses administrator
+    const adminData = JSON.parse(
+      sessionStorage.getItem("SIPAMAT_ADMIN") || "{}"
+    );
+
+    const canUpdateStatus =
+      adminData.role === "SUPER_ADMIN" ||
+      adminData.role === "ADMIN";
+
+    statusSelect.disabled = !canUpdateStatus;
+    saveStatusButton.disabled = !canUpdateStatus;
+
+    if (!canUpdateStatus) {
+      saveStatusButton.textContent = "Akses hanya untuk melihat";
+    }
+
+    // Simpan perubahan status
+    saveStatusButton.addEventListener("click", async () => {
+      const newStatus = statusSelect.value;
+
+      saveStatusButton.disabled = true;
+      saveStatusButton.textContent = "Menyimpan...";
+
+      try {
+        const response = await fetch(SIPAMAT_CONFIG.API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify({
+            action: "updateRequestStatus",
+            sessionToken: sessionStorage.getItem("SIPAMAT_SESSION"),
+            requestId,
+            newStatus
+          })
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+          throw new Error(
+            result.message || "Gagal memperbarui status."
+          );
+        }
+
+        alert("Status laporan berhasil diperbarui.");
+
+        await loadAdminRequests();
+        await openRequestDetail(requestId);
+
+      } catch (error) {
+        console.error("Update Status Error:", error);
+
+        alert(error.message || "Gagal memperbarui status.");
+
+      } finally {
+        saveStatusButton.disabled = !canUpdateStatus;
+        saveStatusButton.textContent = "Simpan Perubahan";
+      }
+    });
   } catch (error) {
     console.error("Request Detail Error:", error);
 
