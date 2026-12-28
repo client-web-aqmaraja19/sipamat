@@ -1233,3 +1233,73 @@ footer small {
       margin: 10px 0 0;
    }
 }
+/* ========================================
+   ADMIN - PILIHAN DAN PENGELOLAAN STATUS
+======================================== */
+
+#requestDetailContent select {
+  min-width: 180px;
+  padding: 11px 38px 11px 14px;
+  border: 1px solid #d1dbe8;
+  border-radius: 9px;
+  background-color: #ffffff;
+  color: #243447;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#requestDetailContent select:hover {
+  border-color: #174ea6;
+}
+
+#requestDetailContent select:focus {
+  border-color: #174ea6;
+  box-shadow: 0 0 0 3px rgba(23, 78, 166, 0.12);
+}
+
+/* Tombol Simpan Perubahan */
+#requestDetailContent button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 9px;
+  background: #174ea6;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#requestDetailContent button:hover {
+  background: #123d85;
+  transform: translateY(-1px);
+}
+
+#requestDetailContent button:active {
+  transform: translateY(0);
+}
+
+#requestDetailContent button:disabled {
+  background: #aebed4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Tampilan Mobile */
+@media (max-width: 600px) {
+  #requestDetailContent select {
+    width: 100%;
+    min-width: 0;
+    margin-top: 8px;
+  }
+
+  #requestDetailContent button {
+    width: 100%;
+    margin-top: 10px;
+  }
+}
