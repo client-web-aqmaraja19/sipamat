@@ -1029,3 +1029,207 @@ footer small {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* ==============================
+       PANDUAN SIPAMAT
+============================== */
+
+.guide-container {
+   width: min(1100px, 92%);
+   margin: 40px auto 70px;
+}
+
+.guide-hero {
+   padding: 45px 35px;
+   border-radius: 18px;
+   background: linear-gradient(135deg, #1565c0, #0d47a1);
+   color: #fff;
+   text-align: center;
+   margin-bottom: 35px;
+}
+
+.guide-hero h1 {
+   font-size: clamp(25px, 4vw, 36px);
+   margin-bottom: 12px;
+}
+
+.guide-hero p {
+   max-width: 650px;
+   margin: auto;
+   line-height: 1.7;
+   opacity: 0.95;
+}
+
+.guide-section {
+   margin-bottom: 35px;
+}
+
+.guide-section h2 {
+   color: #174b91;
+   font-size: 23px;
+   margin-bottom: 18px;
+}
+
+.guide-intro {
+   color: #555;
+   line-height: 1.7;
+   margin-bottom: 20px;
+}
+
+.guide-steps {
+   display: grid;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: 18px;
+}
+
+.guide-step {
+   display: flex;
+   gap: 16px;
+   padding: 22px;
+   background: #fff;
+   border: 1px solid #e5eaf0;
+   border-radius: 14px;
+   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.guide-number {
+   flex-shrink: 0;
+   width: 38px;
+   height: 38px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   border-radius: 11px;
+   background: #e3f0ff;
+   color: #1565c0;
+   font-weight: 700;
+   font-size: 17px;
+}
+
+.guide-step h3 {
+   color: #263746;
+   font-size: 17px;
+   margin-bottom: 8px;
+}
+
+.guide-step p {
+   color: #66717d;
+   line-height: 1.65;
+   font-size: 14px;
+}
+
+.guide-info {
+   padding: 22px 24px;
+   border-radius: 14px;
+   background: #f0f7ff;
+   border-left: 4px solid #1976d2;
+   margin-top: 18px;
+}
+
+.guide-info h3 {
+   color: #174b91;
+   margin-bottom: 10px;
+}
+
+.guide-info ul {
+   padding-left: 20px;
+   color: #4e5d6c;
+   line-height: 1.9;
+}
+
+.guide-checklist {
+   display: grid;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: 12px;
+}
+
+.guide-check-item {
+   padding: 15px 17px;
+   border: 1px solid #e5eaf0;
+   border-radius: 10px;
+   background: #fff;
+   color: #465463;
+   line-height: 1.5;
+    }
+
+.guide-check-item span {
+   color: #16834a;
+   font-weight: bold;
+   margin-right: 8px;
+}
+
+.guide-cta {
+   margin-top: 40px;
+   padding: 35px 25px;
+   border-radius: 16px;
+   background: #f5f8fc;
+   text-align: center;
+}
+
+.guide-cta h2 {
+   color: #174b91;
+   margin-bottom: 10px;
+}
+
+.guide-cta p {
+   color: #66717d;
+   margin-bottom: 22px;
+   line-height: 1.6;
+}
+
+.guide-button {
+   display: inline-block;
+   padding: 13px 25px;
+   border-radius: 9px;
+   background: #1565c0;
+   color: #fff;
+   text-decoration: none;
+   font-weight: 600;
+   transition: 0.2s ease;
+}
+
+.guide-button:hover {
+   background: #0d47a1;
+   transform: translateY(-2px);
+}
+
+.guide-secondary {
+   display: inline-block;
+   margin-left: 10px;
+   padding: 13px 22px;
+   border-radius: 9px;
+   border: 1px solid #1565c0;
+   color: #1565c0;
+   text-decoration: none;
+   font-weight: 600;
+}
+
+.guide-secondary:hover {
+   background: #eaf3ff;
+}
+
+@media (max-width: 700px) {
+   .guide-container {
+        margin-top: 25px;
+   }
+
+   .guide-hero {
+      padding: 35px 22px;
+   }
+
+   .guide-steps,
+   .guide-checklist {
+      grid-template-columns: 1fr;
+   }
+
+   .guide-step {
+      padding: 18px;
+   }
+
+   .guide-section h2 {
+      font-size: 20px;
+   }
+
+   .guide-secondary {
+      margin: 10px 0 0;
+   }
+}
