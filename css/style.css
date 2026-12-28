@@ -995,3 +995,74 @@ footer small {
     align-items: flex-start;
   }
 }
+
+/* ADMIN ACTIVITY LOG */
+.admin-activity-panel {
+  width: 100%;
+  margin-top: 24px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.admin-activity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.admin-activity-header h3 {
+  margin: 0 0 6px;
+  color: #1f2937;
+}
+
+.admin-activity-header p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.admin-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-activity-item {
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-left: 4px solid #2563eb;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+.admin-activity-item p {
+  margin: 0 0 10px;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.admin-activity-item small {
+  display: block;
+  margin-top: 5px;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .admin-activity-panel {
+    padding: 16px;
+  }
+
+  .admin-activity-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-activity-header button {
+    width: 100%;
+  }
+}
