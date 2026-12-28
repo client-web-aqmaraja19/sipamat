@@ -98,6 +98,26 @@
 
     </div>
 
+    <!-- ACTIVITY LOG PANEL -->
+    <section id="adminActivityPanel" class="admin-activity-panel">
+
+      <div class="admin-activity-header">
+        <div>
+          <h3>Riwayat Aktivitas</h3>
+          <p>Catatan aktivitas administrator SIPAMAT.</p>
+        </div>
+
+        <button type="button" id="refreshActivityLog">
+          Muat Ulang
+        </button>
+      </div>
+
+      <div id="adminActivityList" class="admin-activity-list">
+        <p>Memuat riwayat aktivitas...</p>
+      </div>
+
+    </section>
+
     <!-- REQUEST DETAIL PANEL -->
     <section id="requestDetailPanel" class="request-detail-panel" hidden>
 
@@ -263,6 +283,66 @@ async function loadAdminRequests() {
   }
 }
 
+  async function loadAdminActivityLog() {
+  const activityList = document.getElementById("adminActivityList");
+
+  activityList.textContent = "Memuat riwayat aktivitas...";
+
+  try {
+    const response = await fetch(SIPAMAT_CONFIG.API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "getAdminActivityLog",
+        sessionToken: sessionStorage.getItem("SIPAMAT_SESSION")
+      })
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error(result.message || "Gagal memuat aktivitas.");
+    }
+
+    activityList.replaceChildren();
+
+    if (!result.activities || result.activities.length === 0) {
+      activityList.textContent = "Belum ada aktivitas administrator.";
+      return;
+    }
+
+    result.activities.forEach(activity => {
+      const item = document.createElement("div");
+      item.className = "admin-activity-item";
+
+      const description = document.createElement("p");
+      description.textContent = activity.description;
+
+      const requestId = document.createElement("small");
+      requestId.textContent = "Pengajuan: " + activity.requestId;
+
+      const adminId = document.createElement("small");
+      adminId.textContent = "Administrator: " + activity.adminId;
+
+      const timestamp = document.createElement("small");
+      const date = new Date(activity.timestamp);
+
+      timestamp.textContent = isNaN(date.getTime())
+        ? "Waktu tidak tersedia"
+        : date.toLocaleString("id-ID", {
+            timeZone: "Asia/Jakarta"
+          });
+
+      item.append(description, requestId, adminId, timestamp);
+      activityList.appendChild(item);
+    });
+
+  } catch (error) {
+    activityList.textContent = "Gagal memuat riwayat: " + error.message;
+  }
+}
 // =====================================
 // LOAD REQUEST DETAIL
 // =====================================
@@ -588,6 +668,9 @@ document.getElementById("closeRequestDetail")
 
 document.getElementById("refreshRequests")
   .addEventListener("click", loadAdminRequests);
+document.getElementById("refreshActivityLog").addEventListener("click", () => {
+  loadAdminActivityLog();
+});
 
 // =====================================
 // ADMIN LOGIN
@@ -669,6 +752,7 @@ form.addEventListener("submit", async (event) => {
       result.fullName + " (" + result.role + ")";
 
     await loadAdminRequests();
+    await loadAdminActivityLog();
 
   } catch (error) {
     console.error("Login Error:", error);
