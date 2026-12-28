@@ -1273,7 +1273,7 @@ footer small {
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
-  margin: 7px;
+  margin: 10px;
 }
 
 #requestDetailContent button:hover {
@@ -1303,4 +1303,43 @@ footer small {
     width: 100%;
     margin-top: 10px;
   }
+}
+
+/* ========================================
+   ADMIN - TAUTAN LIHAT DOKUMEN
+======================================== */
+
+.request-detail-document a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 9px 15px;
+  border: 1px solid #174ea6;
+  border-radius: 8px;
+  background: #eef4ff;
+  color: #174ea6;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.request-detail-document a::before {
+  content: "📄";
+  font-size: 15px;
+}
+
+.request-detail-document a:hover {
+  background: #174ea6;
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(23, 78, 166, 0.18);
+}
+
+.request-detail-document a:active {
+  transform: scale(0.98);
+}
+
+#requestDetailContent label {
+  margin-right: 10px;
 }
