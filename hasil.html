@@ -97,13 +97,13 @@ async function loadPublicReports() {
     }
 
     // Statistik
-    const stats = result.statistics;
+    const stats = result.statistics || {};
 
-    document.getElementById("totalReports").textContent = stats.total;
-    document.getElementById("pendingReports").textContent = stats.pending;
-    document.getElementById("reviewedReports").textContent = stats.reviewed;
-    document.getElementById("approvedReports").textContent = stats.approved;
-    document.getElementById("completedReports").textContent = stats.completed;
+    document.getElementById("totalReports").textContent = stats.total ?? 0;
+    document.getElementById("pendingReports").textContent = stats.pending ?? 0;
+    document.getElementById("reviewedReports").textContent = stats.reviewed ?? 0;
+    document.getElementById("approvedReports").textContent = stats.approved ?? 0;
+    document.getElementById("completedReports").textContent = stats.completed ?? 0;
 
     // Daftar laporan
     reportsList.replaceChildren();
