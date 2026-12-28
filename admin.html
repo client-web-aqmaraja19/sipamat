@@ -189,7 +189,7 @@ const logoutButton = document.getElementById("logoutButton");
 
 async function loadAdminRequests() {
   const list = document.getElementById("adminRequestsList");
-  const sessionToken = sessionStorage.getItem("SIPAMAT_SESSION");
+  const sessionToken = localStorage.getItem("SIPAMAT_SESSION");
 
   list.textContent = "Memuat pengajuan...";
 
@@ -309,7 +309,7 @@ async function loadAdminRequests() {
       },
       body: JSON.stringify({
         action: "getAdminActivityLog",
-        sessionToken: sessionStorage.getItem("SIPAMAT_SESSION")
+        sessionToken: localStorage.getItem("SIPAMAT_SESSION")
       })
     });
 
@@ -380,7 +380,7 @@ async function openRequestDetail(requestId) {
 
   try {
     const sessionToken =
-      sessionStorage.getItem("SIPAMAT_SESSION");
+      localStorage.getItem("SIPAMAT_SESSION");
 
     const response = await fetch(SIPAMAT_CONFIG.API_URL, {
       method: "POST",
@@ -487,7 +487,7 @@ async function openRequestDetail(requestId) {
               },
               body: JSON.stringify({
                 action: "getAdminRequestDocument",
-                sessionToken: sessionStorage.getItem("SIPAMAT_SESSION"),
+                sessionToken: localStorage.getItem("SIPAMAT_SESSION"),
                 requestId
               })
             }
@@ -600,7 +600,7 @@ async function openRequestDetail(requestId) {
     );
     // Periksa hak akses administrator
     const adminData = JSON.parse(
-      sessionStorage.getItem("SIPAMAT_ADMIN") || "{}"
+      localStorage.getItem("SIPAMAT_ADMIN") || "{}"
     );
 
     const canUpdateStatus =
@@ -629,7 +629,7 @@ async function openRequestDetail(requestId) {
           },
           body: JSON.stringify({
             action: "updateRequestStatus",
-            sessionToken: sessionStorage.getItem("SIPAMAT_SESSION"),
+            sessionToken: localStorage.getItem("SIPAMAT_SESSION"),
             requestId,
             newStatus
           })
@@ -686,6 +686,68 @@ document.getElementById("refreshActivityLog").addEventListener("click", () => {
 });
 
 // =====================================
+// RESTORE ADMIN SESSION
+// =====================================
+
+async function restoreAdminSession() {
+  const sessionToken = localStorage.getItem("SIPAMAT_SESSION");
+
+  if (!sessionToken) {
+    return;
+  }
+
+  try {
+    const response = await fetch(SIPAMAT_CONFIG.API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "validateAdminSession",
+        sessionToken
+      })
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error("Sesi tidak valid.");
+    }
+
+    const adminData = {
+      adminId: result.adminId,
+      fullName: result.fullName,
+      role: result.role
+    };
+
+    localStorage.setItem(
+      "SIPAMAT_ADMIN",
+      JSON.stringify(adminData)
+    );
+
+    loginSection.hidden = true;
+    dashboard.hidden = false;
+    logoutButton.hidden = false;
+
+    document.getElementById("adminIdentity").textContent =
+      result.fullName + " (" + result.role + ")";
+
+    await loadAdminRequests();
+    await loadAdminActivityLog();
+
+  } catch (error) {
+    console.error("Session Recovery Error:", error);
+
+    localStorage.removeItem("SIPAMAT_SESSION");
+    localStorage.removeItem("SIPAMAT_ADMIN");
+
+    loginSection.hidden = false;
+    dashboard.hidden = true;
+    logoutButton.hidden = true;
+  }
+}
+
+// =====================================
 // ADMIN LOGIN
 // =====================================
 
@@ -738,12 +800,12 @@ form.addEventListener("submit", async (event) => {
       );
     }
 
-    sessionStorage.setItem(
+    localStorage.setItem(
       "SIPAMAT_SESSION",
       result.sessionToken
     );
 
-    sessionStorage.setItem(
+    localStorage.setItem(
       "SIPAMAT_ADMIN",
       JSON.stringify({
         adminId: result.adminId,
@@ -794,7 +856,7 @@ form.addEventListener("submit", async (event) => {
 
 logoutButton.addEventListener("click", async () => {
   const sessionToken =
-    sessionStorage.getItem("SIPAMAT_SESSION");
+    localStorage.getItem("SIPAMAT_SESSION");
 
   try {
     if (sessionToken) {
@@ -814,8 +876,8 @@ logoutButton.addEventListener("click", async () => {
     console.error("Gagal menghubungi server:", error);
 
   } finally {
-    sessionStorage.removeItem("SIPAMAT_SESSION");
-    sessionStorage.removeItem("SIPAMAT_ADMIN");
+    localStorage.removeItem("SIPAMAT_SESSION");
+    localStorage.removeItem("SIPAMAT_ADMIN");
 
     try {
       await signOut(auth);
@@ -826,6 +888,12 @@ logoutButton.addEventListener("click", async () => {
     window.location.reload();
   }
 });
+
+// =====================================
+// CHECK EXISTING ADMIN SESSION
+// =====================================
+
+restoreAdminSession();
 
 </script>
 
