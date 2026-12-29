@@ -47,13 +47,87 @@
     <input type="text" name="requesterName" required>
 
     <label>Bidang atau Unit Pemohon</label>
-    <input type="text" name="requesterUnit" required>
+    <select id="requesterUnit" name="requesterUnit" required>
+      <option value="">Pilih bidang</option>
+      <option value="Bidang Binamarga">Bidang Binamarga</option>
+      <option value="Bidang Sumber Daya Air dan Drainase">Bidang Sumber Daya Air dan Drainase</option>
+      <option value="Bidang Infrastruktur">Bidang Infrastruktur</option>
+      <option value="Bidang Pendayagunaan">Bidang Pendayagunaan</option>
+      <option value="UPTD Laboratorium">UPTD Laboratorium</option>
+      <option value="UPTD Peralatan">UPTD Peralatan</option>
+      <option value="UPTD Pemeliharaan Jalan dan Jembatan Wilayah I">UPTD Pemeliharaan Jalan dan Jembatan Wilayah I</option>
+      <option value="UPTD Pemeliharaan Jalan dan Jembatan Wilayah II">UPTD Pemeliharaan Jalan dan Jembatan Wilayah II</option>
+      <option value="UPTD Pemeliharaan Jalan dan Jembatan Wilayah III">UPTD Pemeliharaan Jalan dan Jembatan Wilayah III</option>
+      <option value="UPTD Pemeliharaan Jalan dan Jembatan Wilayah IV">UPTD Pemeliharaan Jalan dan Jembatan Wilayah IV</option>
+      <option value="UPTD Pompa Barat">UPTD Pompa Barat</option>
+      <option value="UPTD Pompa Tengah I">UPTD Pompa Tengah I</option>
+      <option value="UPTD Pompa Tengah II">UPTD Pompa Tengah II</option>
+      <option value="UPTD Pompa Timur">UPTD Pompa Timur</option>
+    </select>
 
     <label>Lokasi Pengerjaan</label>
     <input type="text" name="workLocation" required>
 
     <label>Jenis Material yang Dibutuhkan</label>
-    <textarea name="materialName" rows="3" required></textarea>
+    <select id="materialName" name="materialName" required>
+      <option value="">Pilih material</option>
+      <option value="Aspal Emulsi">Aspal Emulsi</option>
+      <option value="Baja Tulangan Polos">Baja Tulangan Polos</option>
+      <option value="Baja Tulangan Sirip">Baja Tulangan Sirip</option>
+      <option value="Baja Tulangan U-24">Baja Tulangan U-24</option>
+      <option value="Balok Kayu Kelas 2">Balok Kayu Kelas 2</option>
+      <option value="Bambu">Bambu</option>
+      <option value="Batu Belah">Batu Belah</option>
+      <option value="Batu Pecah">Batu Pecah</option>
+      <option value="Besi Profil UNP 200">Besi Profil UNP 200</option>
+      <option value="Besi Profil UNP 100">Besi Profil UNP 100</option>
+      <option value="Besi Profil UNP 80">Besi Profil UNP 80</option>
+      <option value="Besi Profil UNP 50">Besi Profil UNP 50</option>
+      <option value="Besi Profil IWF 350">Besi Profil IWF 350</option>
+      <option value="UPTD Pompa Timur">UPTD Pompa Timur</option>
+      <option value="Besi Siku 50x50x50">Besi Siku 50x50x50</option>
+      <option value="Besi Plat 40x50x60">Besi Plat 40x50x60</option>
+      <option value="Besi Polos U-8">Besi Polos U-8</option>
+      <option value="Besi Polos U-10">Besi Polos U-10</option>
+      <option value="Besi Polos U-12">Besi Polos U-12</option>
+      <option value="Beton ReadyMix fc 10">Beton ReadyMix fc 10</option>
+      <option value="Beton ReadyMix fc 25">Beton ReadyMix fc 25</option>
+      <option value="Box Culvert 80*80">Box Culvert 80*80</option>
+      <option value="Cerucuk Bambu">Cerucuk Bambu</option>
+      <option value="Glass Bead">Glass Bead</option>
+      <option value="Building Block">Building Block</option>
+      <option value="Cat Genteng">Cat Genteng</option>
+      <option value="Cerucuk Bambu">Cerucuk Bambu</option>
+      <option value="Got Normal U-30">Got Normal U-30</option>
+      <option value="Karung Plastik">Karung Plastik</option>
+      <option value="Kawat Bendrate">Kawat Bendrate</option>
+      <option value="Kawat Beton">Kawat Beton</option>
+      <option value="Kayu Papan">Kayu Papan</option>
+      <option value="Kayu Kaso">Kayu Kaso</option>
+      <option value="Kastin">Kastin</option>
+      <option value="Keramik 40 x 40">Keramik 40 x 40</option>
+      <option value="LPA">LPA</option>
+      <option value="Multiplek">Multiplek</option>
+      <option value="Mainhole">Mainhole</option>
+      <option value="Pasir Muntilan">Pasir Muntilan</option>
+      <option value="Papan">Papan</option>
+      <option value="Paku">Paku</option>
+      <option value="Paving 21 x 10,5 x 6 cm">Paving 21 x 10,5 x 6 cm</option>
+      <option value="Paving 24 x 24 x 8 cm">Paving 24 x 24 x 8 cm</option>
+      <option value="Pipa PVC 3/4 “">Pipa PVC 3/4 “</option>
+      <option value="Pipa PVC 2”">Pipa PVC 2”</option>
+      <option value="Pipa PVC 3”">Pipa PVC 3”</option>
+      <option value="Pipa PVC 5”">Pipa PVC 5”</option>
+      <option value="Plastik Cor">Plastik Cor</option>
+      <option value="Sirtu">Sirtu</option>
+      <option value="Squere Piles">Squere Piles</option>
+      <option value="Semen">Semen</option>
+      <option value="Tiang Lampu Taman Single">Tiang Lampu Taman Single</option>
+      <option value="Tanah Padas">Tanah Padas</option>
+      <option value="Tutup U-ditch 60 x 60">Tutup U-ditch 60 x 60</option>
+      <option value="U-ditch 60*60">U-ditch 60*60</option>
+      <option value="U-ditch 60*80">U-ditch 60*80</option>
+    </select>
 
     <label>Jumlah Kebutuhan</label>
     <input type="number" name="quantity" min="0.01" step="any" required>
@@ -61,6 +135,7 @@
     <label>Satuan Material</label>
     <select name="unit" required>
       <option value="">Pilih satuan</option>
+      <option>m²</option>
       <option>m³</option>
       <option>Liter</option>
       <option>Sak</option>
