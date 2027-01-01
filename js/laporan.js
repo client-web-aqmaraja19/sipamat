@@ -23,6 +23,7 @@ requestForm.addEventListener("submit", async function (event) {
     const allowedTypes = [
       "application/pdf",
       "image/jpeg",
+      "image/jpg",
       "image/png"
     ];
 
