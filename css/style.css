@@ -1435,3 +1435,61 @@ footer small {
     font-size: 22px;
   }
 }
+
+/* ADMIN REGISTRATION */
+.form-section #registerForm {
+  max-width: 460px;
+  margin: 0 auto 60px;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+.form-section #registerForm label {
+  display: block;
+  margin: 16px 0 7px;
+  color: #172b4d;
+  font-weight: 600;
+}
+
+.form-section #registerForm input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-section #registerForm input:focus {
+  border-color: #1769c2;
+  box-shadow: 0 0 0 3px rgba(23, 105, 194, 0.12);
+}
+
+#registerMessage {
+  margin: 14px 0 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+.form-section #registerForm button {
+  width: 100%;
+  margin-top: 18px;
+  border: none;
+  cursor: pointer;
+}
+
+.form-section #registerForm button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .form-section #registerForm {
+    padding: 22px 18px;
+    margin-bottom: 40px;
+  }
+}
