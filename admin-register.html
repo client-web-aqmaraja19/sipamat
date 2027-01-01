@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Pendaftaran Admin | SIPAMAT</title>
+
+  <meta name="title" content="Pendaftaran Admin | SIPAMAT">
+  <meta name="description" content="Formulir pendaftaran akun administrator SIPAMAT.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SIPAMAT">
+  <meta property="og:title" content="Pendaftaran Admin | SIPAMAT">
+  <meta property="og:description" content="Daftarkan akun administrator SIPAMAT.">
+  <meta property="og:url" content="https://www.sipamat.web.id/admin-register">
+  <meta property="og:image" content="https://www.sipamat.web.id/og_images/admin_register_og_image.png">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-content">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">S</span>
+      SIPAMAT
+    </a>
+    <nav>
+      <a href="index.html">Beranda</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container form-section">
+
+  <div class="section-heading">
+    <span>FORMULIR DIGITAL</span>
+    <h2>Pendaftaran Akun Admin</h2>
+    <p>Lengkapi informasi berikut untuk mendaftarkan akun SIPAMAT.</p>
+  </div>
+
+  <form id="registerForm">
+
+    <label for="fullName">Nama Lengkap</label>
+    <input
+      type="text"
+      id="fullName"
+      name="fullName"
+      maxlength="100"
+      autocomplete="name"
+      required
+    >
+
+    <label for="email">Alamat Email</label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      maxlength="254"
+      autocomplete="email"
+      required
+    >
+
+    <label for="password">Password</label>
+    <input
+      type="password"
+      id="password"
+      name="password"
+      minlength="8"
+      autocomplete="new-password"
+      required
+    >
+
+    <label for="confirmPassword">Konfirmasi Password</label>
+    <input
+      type="password"
+      id="confirmPassword"
+      name="confirmPassword"
+      minlength="8"
+      autocomplete="new-password"
+      required
+    >
+
+    <button type="submit" class="btn btn-yellow">
+      Daftar Admin
+    </button>
+
+  </form>
+</main>
+
+<footer>
+  <div class="container">
+    <strong>SIPAMAT</strong>
+    <p>Sistem Informasi Permintaan Material</p>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/admin-register.js"></script>
+
+</body>
+</html>
