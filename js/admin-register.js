@@ -1,7 +1,9 @@
+
 import { auth } from "./firebase.js";
 
 import {
   createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
   signOut
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
@@ -17,27 +19,49 @@ form.addEventListener("submit", async (event) => {
   const password = document.getElementById("password").value;
   const confirmPassword = document.getElementById("confirmPassword").value;
 
-  if (password !== confirmPassword) {
-    message.textContent = "Konfirmasi password tidak cocok.";
+  if (!fullName || password !== confirmPassword) {
+    message.textContent = password !== confirmPassword
+      ? "Konfirmasi password tidak cocok."
+      : "Nama lengkap wajib diisi.";
     return;
   }
 
   button.disabled = true;
   button.textContent = "Mendaftarkan...";
-  message.textContent = "Sedang membuat akun...";
+  message.textContent = "Sedang memproses pendaftaran...";
+
+  let shouldSignOut = false;
 
   try {
-    // Membuat akun Firebase
-    const credential = await createUserWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
+    let credential;
 
-    // Mengambil Firebase ID Token
+    try {
+      // Coba membuat akun Firebase baru.
+      credential = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+      shouldSignOut = true;
+
+    } catch (error) {
+      // Jika email sudah ada, coba masuk ke akun tersebut.
+      if (error.code !== "auth/email-already-in-use") {
+        throw error;
+      }
+
+      credential = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+      shouldSignOut = true;
+    }
+
     const idToken = await credential.user.getIdToken();
 
-    // Mengirim data ke backend SIPAMAT
     const response = await fetch(SIPAMAT_CONFIG.API_URL, {
       method: "POST",
       headers: {
@@ -52,14 +76,12 @@ form.addEventListener("submit", async (event) => {
 
     const result = await response.json();
 
-    if (!result.success) {
-      throw new Error(
-        result.message || "Pendaftaran gagal."
-      );
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Pendaftaran gagal.");
     }
 
-    message.textContent =
-      "Pendaftaran berhasil. Silakan menunggu persetujuan Super Admin.";
+    message.textContent = result.message ||
+      "Pendaftaran berhasil. Menunggu persetujuan Super Admin.";
 
     form.reset();
 
@@ -70,10 +92,12 @@ form.addEventListener("submit", async (event) => {
       error.message || "Terjadi kesalahan saat mendaftar.";
 
   } finally {
-    try {
-      await signOut(auth);
-    } catch (error) {
-      console.error("Firebase Sign Out Error:", error);
+    if (shouldSignOut) {
+      try {
+        await signOut(auth);
+      } catch (error) {
+        console.error("Firebase Sign Out Error:", error);
+      }
     }
 
     button.disabled = false;
