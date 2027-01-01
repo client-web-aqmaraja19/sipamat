@@ -1343,3 +1343,95 @@ footer small {
 #requestDetailContent label {
   margin-right: 10px;
 }
+
+
+/* ========================================
+   ADMIN REGISTRATION
+======================================== */
+
+.admin-register {
+  width: 100%;
+  max-width: 460px;
+  margin: 40px auto 60px;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+.admin-register h1 {
+  margin-bottom: 8px;
+  color: #123f89;
+  font-size: 25px;
+  text-align: center;
+}
+
+.admin-register > p {
+  margin-bottom: 25px;
+  color: #64748b;
+  font-size: 14px;
+  text-align: center;
+}
+
+.admin-register .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.admin-register label {
+  color: #172b4d;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-register input {
+  width: 100%;
+  padding: 13px 14px;
+  color: #172b4d;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-register input:focus {
+  border-color: #1769c2;
+  box-shadow: 0 0 0 3px rgba(23, 105, 194, 0.12);
+}
+
+.admin-register button {
+  width: 100%;
+  margin-top: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+.admin-register button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-register #registerMessage {
+  margin-top: 16px;
+  color: #64748b;
+  font-size: 13px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .admin-register {
+    margin: 25px auto 40px;
+    padding: 24px 20px;
+  }
+
+  .admin-register h1 {
+    font-size: 22px;
+  }
+}
